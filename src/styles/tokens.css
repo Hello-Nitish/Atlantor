@@ -1,0 +1,35 @@
+@layer tokens, base, layout, components, motion;
+
+@layer tokens {
+  :root {
+    /* Colour (v3 plan 6.2) */
+    --navy-900:#0A1B33; --navy-700:#12335E; --navy-500:#1F5199;
+    --steel-600:#1D5A8E;
+    --amber-500:#F2A900; --amber-600:#D99100; --amber-800:#8A5A00;
+    --ash-50:#F6F5F2; --ash-100:#ECEAE5; --ash-200:#D9D6CF; --ash-400:#8F8C84; --ash-600:#5A5852; --ash-800:#2B2A27;
+    --white:#FFFFFF; --on-dark:#D9E0EA; --on-dark-muted:#BFCAD9; --on-dark-subtle:#9FB3CC; --on-dark-link:#BFD3EA; --green-600:#1E7A4C; --red-600:#B42318;
+
+    /* Type */
+    --font-head:"Archivo Variable","Archivo","Segoe UI",system-ui,sans-serif;
+    --font-body:"Source Sans 3 Variable","Source Sans 3","Segoe UI",system-ui,sans-serif;
+    --fs-display:clamp(2.5rem, 1.2rem + 5.6vw, 6rem);
+    --fs-h1:clamp(2.125rem, 1.3rem + 3.5vw, 4rem);
+    --fs-h2:clamp(1.625rem, 1.1rem + 2.2vw, 2.75rem);
+    --fs-h3:clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+    --fs-body-l:clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+    --fs-body:clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    --fs-label:clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+    /* Spacing (8px base) */
+    --sp-1:4px; --sp-2:8px; --sp-3:16px; --sp-4:24px; --sp-5:32px; --sp-6:48px; --sp-7:64px; --sp-8:96px; --sp-9:128px; --sp-10:160px;
+    --section-pad:clamp(64px, 6vw + 32px, 160px);
+
+    /* Layout and shape */
+    --container:1200px; --gutter:24px; --radius:2px; --line:1px solid var(--ash-200);
+    --header-h:72px;
+
+    /* Motion (durations only; effects live in motion.css) */
+    --ease-out:cubic-bezier(.2,.7,.2,1);
+    --t-fast:150ms; --t-rise:200ms;
+  }
+}

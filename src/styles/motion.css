@@ -1,0 +1,6 @@
+@layer motion {
+  /* Phase 3 adds effects M1-M7 here, inside @supports. Phase 1 ships only the reduced-motion guard. */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+}

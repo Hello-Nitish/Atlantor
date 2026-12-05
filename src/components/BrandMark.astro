@@ -1,0 +1,8 @@
+---
+// Brand slot (plan section 8): text wordmark placeholder. Swap for the final logo files in public/brand/ when the hold is lifted.
+const { onDark = false, subtitle = false, href = '/' } = Astro.props;
+---
+<a class:list={['brand', { 'on-dark': onDark }]} href={href} aria-label="ATLANTOR, home">
+  <span class="wm">ATLANTOR</span>
+  {subtitle && <span class="sub">One Foundation · All Sectors</span>}
+</a>

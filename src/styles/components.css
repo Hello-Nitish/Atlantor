@@ -1,0 +1,46 @@
+@layer components {
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:50;background:rgba(246,245,242,.94);backdrop-filter:blur(8px);border-bottom:var(--line)}
+  .site-header .bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--header-h);gap:var(--sp-4)}
+  .menu-btn{background:none;border:1px solid var(--ash-200);border-radius:var(--radius);padding:var(--sp-2) var(--sp-3);font:600 .9rem var(--font-head);color:var(--navy-900);min-height:44px}
+  .nav{margin:0;padding:var(--sp-4);border:var(--line);background:var(--ash-50);inset:var(--header-h) var(--gutter) auto auto;min-width:240px}
+  .nav ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-2)}
+  .nav a{display:block;padding:var(--sp-2) 0;color:var(--navy-900);text-decoration:none;font-family:var(--font-head);font-weight:600}
+  .nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+  .nav a[aria-current="page"]{text-decoration:underline;text-decoration-color:var(--amber-500);text-decoration-thickness:3px;text-underline-offset:.3em}
+  @media (min-width:900px){
+    .menu-btn{display:none}
+    .nav[popover]{display:flex;position:static;inset:auto;border:0;background:none;padding:0;min-width:0;overflow:visible;align-items:center;gap:var(--sp-5)}
+    .nav ul{display:flex;gap:var(--sp-5)}
+  }
+  /* Brand slot (plan section 8) */
+  .brand{display:inline-flex;flex-direction:column;text-decoration:none;color:var(--navy-900);line-height:1}
+  .brand .wm{font-family:var(--font-head);font-weight:700;letter-spacing:.14em;font-size:1.25rem}
+  .brand .sub{font-size:.6875rem;letter-spacing:.2em;color:var(--ash-600);margin-top:6px;text-transform:uppercase}
+  .brand.on-dark{color:var(--white)}.brand.on-dark .sub{color:var(--on-dark-subtle)}
+  .atlr{display:inline-block;background:var(--navy-900);color:var(--white);font:700 1rem var(--font-head);letter-spacing:.2em;padding:8px 16px 10px;position:relative}
+  .atlr::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--ash-800) 33.3%,var(--ash-400) 33.3% 66.6%,var(--amber-500) 66.6%)}
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 24px;border:2px solid transparent;border-radius:var(--radius);font:600 1rem var(--font-head);text-decoration:none;cursor:pointer;transition:background-color var(--t-fast) var(--ease-out),color var(--t-fast) var(--ease-out),transform var(--t-fast) var(--ease-out)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--amber-500);color:var(--navy-900)}
+  .btn.primary:hover{background:var(--amber-600)}
+  .btn.secondary{border-color:var(--navy-700);color:var(--navy-700);background:transparent}
+  .btn.secondary:hover{background:var(--navy-700);color:var(--white)}
+  .dark .btn.secondary{border-color:var(--white);color:var(--white)}.dark .btn.secondary:hover{background:var(--white);color:var(--navy-900)}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  /* Credential row */
+  .cred{display:grid;grid-template-columns:1fr auto;gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:var(--line);align-items:center}
+  .section.dark .cred{border-color:rgba(255,255,255,.18)}
+  .cred .k{font-family:var(--font-head);font-weight:600}
+  .cred .v{color:var(--ash-600)}.section.dark .cred .v{color:var(--on-dark-muted)}
+  .badge{font:600 .75rem var(--font-head);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:var(--radius)}
+  .badge.ok{background:var(--green-600);color:var(--white)}
+  .badge.todo{background:var(--ash-200);color:var(--ash-800)}
+  /* Footer */
+  .site-footer{background:var(--navy-900);color:var(--on-dark-muted);padding-block:var(--sp-8) var(--sp-6)}
+  .site-footer h2{font-size:1rem;color:var(--white);letter-spacing:.08em;text-transform:uppercase}
+  .site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-2)}
+  .site-footer a{color:var(--on-dark)}
+  .site-footer .fine{margin-top:var(--sp-7);padding-top:var(--sp-4);border-top:1px solid rgba(255,255,255,.18);font-size:.875rem}
+}
