@@ -54,3 +54,10 @@ Four layers per picture (base + three feathered bands), dolly zoom on scroll (ne
 
 ## Lighthouse after redesign (mobile, local server, indexable build)
 Home 100/100/100/100 (LCP 1.2 s). About 99/100/100/100, How we work 99/100/100/100, Sectors 99/100/100/100 (LCP 2.3 s), Contact 99/100/100/100 (LCP 2.3 s). Fixes: marquee contrast (track background), card link names, lighter hero base images. Remaining notes are host cache headers. Evidence JSON in docs/test-evidence/lh-*.json.
+
+## Open checks run (2026-12-05)
+- Microsoft Edge (Chromium): full e2e suite, 15 pages x 390/1440, all pass.
+- JavaScript off: zero hidden elements on home, How we work, About.
+- Scroll frame pacing, home page, Chrome desktop with software GL: median 8.3 ms, p95 9.1 ms, 2 of 425 frames over 50 ms.
+- npm audit: 3 issues (sharp, esbuild via Astro 6; build-time only, nothing ships to visitors). Fix = Astro 7, needs Node >= 22.23.4 (machine has 22.23.1).
+- NOT done: Firefox and Safari (WebKit) engines, real phone trace, Astro 7 upgrade.
