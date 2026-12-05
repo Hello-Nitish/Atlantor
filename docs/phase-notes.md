@@ -48,3 +48,6 @@ Hero photo = three stacked planes (full picture + two feathered-alpha copies) mo
 
 ## Parallax v2
 Four layers per picture (base + three feathered bands), dolly zoom on scroll (near layers grow faster), idle sway, two depths of drifting dust, stronger pointer travel. Sets: hero, yard, plant, weigh in `public/img/page/`; regenerate with the same band recipe when real photos arrive (true cut-outs would replace the bands).
+
+## Illustrated paper trail
+`DocStack.astro` on How we work: five sheets (one per step) fan out as you scroll. Placeholder lines only, no invented figures, names or third-party marks; replaces the unusable documents photo.
