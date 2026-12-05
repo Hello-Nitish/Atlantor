@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import PinnedSteps from '../components/PinnedSteps.astro';
 import CredentialRow from '../components/CredentialRow.astro';
+import { company as c } from '../data/company.js';
 ---
 <Base title="ATLANTOR" description="One foundation, all sectors. Dependable fly ash supply and logistics for Chennai builders.">
   <section class="hero dark">
@@ -14,7 +15,7 @@ import CredentialRow from '../components/CredentialRow.astro';
         <p class="lead">Dependable dry fly ash logistics for Chennai's brick, block and concrete makers.</p>
         <div class="actions"><a class="btn primary" href="/contact/">Request a quote</a><a class="btn secondary" href="/how-we-work/">See how it works</a></div>
       </div>
-      <div class="hero-photo"><Photo ratio="4 / 5" label="Photograph to come: bulker at the silo" /></div>
+      <div class="hero-photo"><Photo slot="hero" priority ratio="4 / 5" label="Photograph to come: bulker at the silo" alt="Pneumatic bulker being loaded at a fly ash silo" /></div>
     </div>
   </section>
 
@@ -32,8 +33,8 @@ import CredentialRow from '../components/CredentialRow.astro';
       <p class="eyebrow">Sectors</p>
       <h2>Where we work</h2>
       <div class="grid cols-2 sectors">
-        <a class="card panel" href="/sectors/fly-ash/"><Photo ratio="3 / 2" label="Photograph to come: dry fly ash" /><p class="status" style="margin-top:var(--sp-4)">Live</p><h3>Fly ash</h3><p>Lifting, loading, weighing and invoicing dry fly ash for brick, block and concrete makers.</p></a>
-        <a class="card panel soon" href="/sectors/stones-aggregate/"><Photo ratio="3 / 2" label="Photograph to come" /><p class="status" style="margin-top:var(--sp-4)">Coming soon</p><h3>Stones and aggregate</h3><p>This sector is being prepared. Tell us what you need.</p></a>
+        <a class="card panel" href="/sectors/fly-ash/"><Photo slot="sector-fly-ash" ratio="3 / 2" label="Photograph to come: dry fly ash" alt="Dry fly ash" sizes="(min-width:1024px) 560px, 100vw" /><p class="status" style="margin-top:var(--sp-4)">Live</p><h3>Fly ash</h3><p>Lifting, loading, weighing and invoicing dry fly ash for brick, block and concrete makers.</p></a>
+        <a class="card panel soon" href="/sectors/stones-aggregate/"><Photo slot="sector-stones" ratio="3 / 2" alt="Stones and aggregate" sizes="(min-width:1024px) 560px, 100vw" /><p class="status" style="margin-top:var(--sp-4)">Coming soon</p><h3>Stones and aggregate</h3><p>This sector is being prepared. Tell us what you need.</p></a>
       </div>
     </div>
   </section>
@@ -51,7 +52,7 @@ import CredentialRow from '../components/CredentialRow.astro';
   <section class="section dark">
     <div class="container grid cols-2">
       <div><p class="eyebrow">Trust Centre</p><h2>Paperwork that survives an audit.</h2><p class="lead">Who we are, how we operate and what documents you receive with every load.</p><a class="btn secondary" href="/trust-centre/">Open the Trust Centre</a></div>
-      <div><CredentialRow label="CIN" /><CredentialRow label="GSTIN" /><CredentialRow label="Udyam" /></div>
+      <div><CredentialRow label="CIN" value={c.cin} /><CredentialRow label="GSTIN" value={c.gstin} /><CredentialRow label="Udyam" value={c.udyam} /></div>
     </div>
   </section>
 
@@ -60,7 +61,7 @@ import CredentialRow from '../components/CredentialRow.astro';
       <div><p class="eyebrow">Why Atlantor</p><h2>The part that holds everything up.</h2>
         <p>Atlas carried the sky. In old buildings, carved figures called Atlantes stand in for columns and carry the weight above. Good work often hides in the part that holds everything up. We took the name for that reason.</p>
         <p><a href="/about/">About Atlantor</a></p></div>
-      <div class="card"><Photo ratio="4 / 5" label="Portrait to come" /><h3 style="margin-top:var(--sp-4)">Murugesan Ramasamy</h3><p>Official Partner. Biography to be added after approval.</p></div>
+      <div class="card"><Photo slot="portrait-murugesan" ratio="4 / 5" label="Portrait to come" alt="Murugesan Ramasamy" /><h3 style="margin-top:var(--sp-4)">Murugesan Ramasamy</h3><p>Official Partner. Biography to be added after approval.</p></div>
     </div>
   </section>
 

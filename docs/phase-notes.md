@@ -18,3 +18,10 @@
 - Evidence: browser-pane checks (M1 photo +31 px / strata -31 px at 500 px scroll; M5 focus opacity 1.0 on the step in view; sticky head), mobile 390 px: M1/M4/M5 off, no overflow; reduced-motion screenshot `docs/test-evidence/home-reduced-motion-1440.png`.
 - Size: home HTML 8 KB, CSS 16 KB, JS 0 B (only the Latin font subsets are fetched).
 - Not yet done: 60 fps trace on a real mid-range Android, Safari/Firefox check (fallback is the static page), axe/keyboard/screen-reader pass.
+
+## Phase 4 (2026-12-05), started
+- `src/data/company.js` is the one place for registration numbers, address, phone, WhatsApp, email and reply time; every page shows "to be added" until set. The mobile Call/WhatsApp bar and thank-you WhatsApp button appear only when numbers exist.
+- Photo slots: drop `hero.jpg` etc. into `src/assets/photos/`; AVIF/WebP generated automatically (tested with a throwaway image, then removed).
+- Insights: content collection + article template (reviewed date, sources, disclaimer). Two draft articles; drafts are excluded from the public build and shown only with `PUBLIC_INCLUDE_DRAFTS=1`.
+- `npm run copy-deck` writes `docs/copy-deck.md` (19 pages, about 2,400 words) for the claims review.
+- Blocked on your inputs (docs/inputs-needed.md). Gate 3 cannot pass until the claims are signed.

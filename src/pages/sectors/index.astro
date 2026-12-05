@@ -6,8 +6,8 @@ import Photo from '../../components/Photo.astro';
 <Base title="Sectors" description="Fly ash today, stones and aggregate next. One foundation, all sectors.">
   <PageHero crumbs={[{label:'Sectors'}]} eyebrow="Sectors" title="One foundation. Every sector it holds up." lead="We add a sector only when we can run it with the same documents and the same discipline." />
   <section class="section"><div class="container grid cols-2">
-    <a class="card panel" href="/sectors/fly-ash/"><Photo ratio="3 / 2" label="Photograph to come" /><p class="status" style="margin-top:var(--sp-4)">Live</p><h2>Fly ash</h2><p>Dry fly ash lifting and logistics for brick, block and concrete makers.</p></a>
-    <a class="card panel soon" href="/sectors/stones-aggregate/"><Photo ratio="3 / 2" label="Photograph to come" /><p class="status" style="margin-top:var(--sp-4)">Coming soon</p><h2>Stones and aggregate</h2><p>Being prepared. Tell us what you need.</p></a>
+    <a class="card panel" href="/sectors/fly-ash/"><Photo slot="sector-fly-ash" ratio="3 / 2" alt="Dry fly ash" sizes="(min-width:1024px) 560px, 100vw" /><p class="status" style="margin-top:var(--sp-4)">Live</p><h2>Fly ash</h2><p>Dry fly ash lifting and logistics for brick, block and concrete makers.</p></a>
+    <a class="card panel soon" href="/sectors/stones-aggregate/"><Photo slot="sector-stones" ratio="3 / 2" alt="Stones and aggregate" sizes="(min-width:1024px) 560px, 100vw" /><p class="status" style="margin-top:var(--sp-4)">Coming soon</p><h2>Stones and aggregate</h2><p>Being prepared. Tell us what you need.</p></a>
   </div></section>
   <section class="section alt"><div class="container"><h2>Need another sector?</h2><p>Tell us what you need. We will say plainly whether we can help.</p><a class="btn primary" href="/contact/">Tell us your need</a></div></section>
 </Base>

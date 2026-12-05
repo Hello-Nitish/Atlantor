@@ -14,3 +14,11 @@ Every statement below ships only after the owner signs it. Status: all PENDING.
 | 9 | About | Name story (Atlas, Atlantes) | Your brief | You |
 | 10 | Home, About | Murugesan Ramasamy as Official Partner | Your brief; title to match MCA | Murugesan + CA |
 No reply-time promise, tolerance number, tonnage, client, award or price is published.
+
+## Added in Phase 4 (articles are drafts, hidden from the public build)
+| # | Page | Claim | Source | Owner to sign |
+| :-- | :-- | :-- | :-- | :-- |
+| 11 | Article: what is dry fly ash | Fly ash is a coal-combustion powder; slow reaction with lime can add strength and durability | General references | Engineer |
+| 12 | Article: weighbridge | Loaded and empty bulker weighed; net = difference; differences looked at the same day; three papers per load | KT SOP | Operations |
+| 13 | Footer, Trust Centre | Company numbers appear only when filled in `src/data/company.js` | You / CA | CA |
+| 14 | Thank-you, Contact | A reply-time promise appears only if `replyTime` is set | Team | Sales owner |

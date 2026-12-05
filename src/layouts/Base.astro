@@ -8,6 +8,7 @@ import '../styles/components.css';
 import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { company as c } from '../data/company.js';
 const { title, description = '', noindex = true } = Astro.props;
 ---
 <!doctype html>
@@ -25,5 +26,11 @@ const { title, description = '', noindex = true } = Astro.props;
     <Header />
     <main id="main"><slot /></main>
     <Footer />
+    {(c.phoneTel || c.whatsapp) && (
+      <div class="actions-bar">
+        {c.phoneTel && <a href={`tel:${c.phoneTel}`}>Call</a>}
+        {c.whatsapp && <a href={`https://wa.me/${c.whatsapp}`}>Chat on WhatsApp</a>}
+      </div>
+    )}
   </body>
 </html>

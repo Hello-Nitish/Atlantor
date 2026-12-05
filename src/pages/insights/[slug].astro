@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+export async function getStaticPaths() {
+  const showDrafts = import.meta.env.PUBLIC_INCLUDE_DRAFTS === '1';
+  const all = await getCollection('insights');
+  return all.filter((a) => showDrafts || !a.data.draft).map((a) => ({ params: { slug: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base title={a.data.title} description={a.data.summary}>
+  <PageHero crumbs={[{label:'Insights',href:'/insights/'},{label:a.data.category}]} eyebrow={a.data.category} title={a.data.title}>
+    <p class="lead">Reviewed on {fmt(a.data.reviewed)}.</p>
+    {a.data.draft && <p class="notice"><b>Draft, not for publication.</b> {a.data.verify}</p>}
+  </PageHero>
+  <section class="section"><div class="container article">
+    <Content />
+    <h2>Sources</h2>
+    <ul>{a.data.sources.map((s) => <li>{s.url ? <a href={s.url}>{s.label}</a> : s.label}</li>)}</ul>
+    <p class="hint">Figures and statements are indicative, not advice. Check the current rule or rate before acting on it.</p>
+    <p><a class="btn primary" href="/contact/">Request a quote</a></p>
+  </div></section>
+</Base>

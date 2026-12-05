@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CredentialRow from '../components/CredentialRow.astro';
+import { company as c } from '../data/company.js';
 ---
 <Base title="Trust Centre" description="Company identity, operating model, documents per load and how to raise a concern.">
   <PageHero crumbs={[{label:'Trust Centre'}]} eyebrow="Trust Centre" title="Paperwork that survives an audit." lead="Who we are, how we operate and what you receive with every load." />
   <section class="section"><div class="container grid cols-2">
-    <div><h2>Company identity</h2><CredentialRow label="CIN" /><CredentialRow label="GSTIN" /><CredentialRow label="Udyam" /><CredentialRow label="Registered address" /></div>
+    <div><h2>Company identity</h2><CredentialRow label="CIN" value={c.cin} /><CredentialRow label="GSTIN" value={c.gstin} /><CredentialRow label="Udyam" value={c.udyam} /><CredentialRow label="Registered address" value={c.address} /></div>
     <div class="stack"><h2>How we operate</h2><p>We work as an authorized lifting and logistics partner for licensed allotment holders, and for commercial e-auction lots. We do not sell quota allotments.</p><p>Dry fly ash moves in sealed pneumatic bulkers.</p><div class="notice"><p>This wording is a draft and waits for review by the CA and Murugesan Ramasamy before launch.</p></div></div>
   </div></section>
   <section class="section alt"><div class="container"><h2>Documents with every load</h2><ul class="list-plain"><li>Gate pass</li><li>Weighbridge slip</li><li>GST invoice and e-way bill</li></ul><h2 style="margin-top:var(--sp-6)">Raise a concern</h2><p>Grievance contact and reply time to be added.</p></div></section>

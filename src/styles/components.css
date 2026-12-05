@@ -108,3 +108,13 @@
     .pinned .step{grid-template-columns:48px 1fr;min-height:40vh;align-content:center;border-top:var(--line)}
   }
 }
+
+@layer components {
+  .photo-img{width:100%;height:auto;object-fit:cover;background:var(--ash-200)}
+}
+
+@layer components {
+  .article{max-width:calc(68ch + 2*var(--gutter))}
+  .article h2{margin-top:var(--sp-6)}
+  .hint{font-size:.875rem;color:var(--ash-600)}
+}
