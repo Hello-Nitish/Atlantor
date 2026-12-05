@@ -1,0 +1,15 @@
+---
+// Generative layered-ridge artwork (no photo needed). Deterministic: same seed, same picture.
+const { seed = 1, lines = 16, stroke = 'currentColor', accent = 'var(--amber-500)' } = Astro.props;
+const W = 1200, H = 800;
+let s = seed * 9301 + 49297; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+const paths = Array.from({ length: lines }, (_, i) => {
+  const y0 = 140 + (i * (H - 220)) / lines; const a1 = 18 + rnd() * 46, a2 = 8 + rnd() * 22, f1 = 0.004 + rnd() * 0.004, f2 = 0.011 + rnd() * 0.01, p1 = rnd() * 6, p2 = rnd() * 6;
+  let d = '';
+  for (let x = 0; x <= W; x += 24) { const y = y0 + Math.sin(x * f1 + p1 + i * 0.35) * a1 + Math.sin(x * f2 + p2) * a2; d += (x ? 'L' : 'M') + x + ' ' + y.toFixed(1); }
+  return { d, hot: i === Math.floor(lines * 0.62), o: 0.14 + (i / lines) * 0.4 };
+});
+---
+<svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  {paths.map((p) => <path d={p.d} fill="none" stroke={p.hot ? accent : stroke} stroke-width={p.hot ? 2.6 : 1.2} stroke-opacity={p.hot ? 1 : p.o} />)}
+</svg>

@@ -9,7 +9,10 @@
     --ash-50:#F6F5F2; --ash-100:#ECEAE5; --ash-200:#D9D6CF; --ash-400:#8F8C84; --ash-600:#5A5852; --ash-800:#2B2A27;
     --white:#FFFFFF; --on-dark:#D9E0EA; --on-dark-muted:#BFCAD9; --on-dark-subtle:#9FB3CC; --on-dark-link:#BFD3EA; --green-600:#1E7A4C; --red-600:#B42318;
 
+    --ink-950:#040B16; --ink-900:#07142A; --glow-blue:#2C7BD6;
+
     /* Type */
+    --font-serif:"Fraunces Variable",Georgia,"Times New Roman",serif;
     --font-head:"Archivo Variable","Archivo","Segoe UI",system-ui,sans-serif;
     --font-body:"Source Sans 3 Variable","Source Sans 3","Segoe UI",system-ui,sans-serif;
     --fs-display:clamp(2.5rem, 1.2rem + 5.6vw, 6rem);

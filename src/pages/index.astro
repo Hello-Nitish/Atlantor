@@ -1,55 +1,85 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import PinnedSteps from '../components/PinnedSteps.astro';
+import Steps from '../components/Steps.astro';
+import Strata from '../components/Strata.astro';
+import { steps } from '../data/steps.js';
 import CredentialRow from '../components/CredentialRow.astro';
 import { company as c } from '../data/company.js';
 ---
 <Base title="ATLANTOR" description="One foundation, all sectors. Dependable fly ash supply and logistics for Chennai builders.">
-  <section class="hero dark">
-    <div class="hero-strata" aria-hidden="true"><span></span><span></span></div>
-    <div class="container grid cols-2">
+  <section class="hero dark" data-hero>
+    <canvas class="ash" aria-hidden="true"></canvas>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="gridlines" aria-hidden="true"></div>
+    <div class="container hero-in">
       <div class="stack">
-        <p class="eyebrow">One foundation · All sectors</p>
-        <h1>The strength beneath every structure.</h1>
-        <p class="lead">Dependable dry fly ash logistics for Chennai's brick, block and concrete makers.</p>
-        <div class="actions"><a class="btn primary" href="/contact/">Request a quote</a><a class="btn secondary" href="/how-we-work/">See how it works</a></div>
+        <p class="eyebrow" data-r>One foundation · All sectors</p>
+        <h1 data-split>The strength <em>beneath</em> every structure.</h1>
+        <p class="lead" data-r>Dependable dry fly ash logistics for Chennai's brick, block and concrete makers.</p>
+        <div class="actions" data-r><a class="btn primary" href="/contact/" data-magnet>Request a quote</a><a class="btn secondary" href="/how-we-work/">See how it works</a></div>
       </div>
-      <div class="hero-photo"><Photo slot="hero" priority ratio="4 / 5" label="Photograph to come: bulker at the silo" alt="Pneumatic bulker being loaded at a fly ash silo" /></div>
+      <div class="mono" aria-hidden="true"><div class="mono-in"><div class="slab s1"></div><div class="slab s2"></div><div class="slab s3"></div></div></div>
     </div>
+    <div class="scroll-cue" aria-hidden="true">Scroll</div>
   </section>
 
-  <section class="section">
+  <div class="marquee" aria-hidden="true"><div class="track">
+    {[0, 1].map(() => (<><span>Fly ash</span><i></i><span>Stones</span><i></i><span>Aggregate</span><i></i><span>Bricks</span><i></i><span>Blocks</span><i></i><span>Concrete</span><i></i></>))}
+  </div></div>
+
+  <section class="statement" data-progress="read" data-no-rv>
     <div class="container">
       <p class="eyebrow">Atlantor</p>
-      <h2>One foundation. All sectors.</h2>
-      <p class="lead">We start with what we can prove: fly ash lifted, weighed and documented. Other sectors follow only when we can do them properly.</p>
-      <div class="brand-moment" aria-hidden="true"><span class="atlr">ATLR</span></div>
+      <p class="big" data-scrub>We start with what we can prove: fly ash lifted, weighed and documented. <em>Other sectors follow</em> only when we can do them properly.</p>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="stack-track" data-progress="pin" data-no-rv>
     <div class="container">
-      <p class="eyebrow">Sectors</p>
-      <h2>Where we work</h2>
-      <div class="grid cols-2 sectors">
-        <a class="card panel" href="/sectors/fly-ash/"><Photo slot="sector-fly-ash" ratio="3 / 2" label="Photograph to come: dry fly ash" alt="Dry fly ash" sizes="(min-width:1024px) 560px, 100vw" /><p class="status" style="margin-top:var(--sp-4)">Live</p><h3>Fly ash</h3><p>Lifting, loading, weighing and invoicing dry fly ash for brick, block and concrete makers.</p></a>
-        <a class="card panel soon" href="/sectors/stones-aggregate/"><Photo slot="sector-stones" ratio="3 / 2" alt="Stones and aggregate" sizes="(min-width:1024px) 560px, 100vw" /><p class="status" style="margin-top:var(--sp-4)">Coming soon</p><h3>Stones and aggregate</h3><p>This sector is being prepared. Tell us what you need.</p></a>
+      <div class="stack-head"><p class="eyebrow">Sectors</p><h2 data-split>Where we <em>work</em></h2></div>
+      <a class="stack-card fa" href="/sectors/fly-ash/" style="--i:0;--n:2" aria-label="Fly ash sector">
+        <div class="art" data-parallax="0.12"><Strata seed={3} stroke="var(--on-dark-subtle)" /></div>
+        <span class="go" aria-hidden="true">→</span>
+        <div class="in-copy"><span class="pill live">Live</span><h3>Fly ash</h3><p>Lifting, loading, weighing and invoicing dry fly ash for brick, block and concrete makers.</p></div>
+      </a>
+      <a class="stack-card st" href="/sectors/stones-aggregate/" style="--i:1;--n:2" aria-label="Stones and aggregate sector">
+        <div class="art" data-parallax="0.12"><Strata seed={11} lines={20} stroke="var(--ash-400)" /></div>
+        <span class="go" aria-hidden="true">→</span>
+        <div class="in-copy"><span class="pill">Coming soon</span><h3>Stones and aggregate</h3><p>This sector is being prepared. Tell us what you need.</p></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="route" data-progress="pin" data-no-rv>
+    <div class="route-static container">
+      <p class="eyebrow">How a load moves</p>
+      <h2>Every load weighed twice, billed once.</h2>
+      <Steps />
+      <p><a href="/how-we-work/">Read the full process</a></p>
+    </div>
+    <div class="route-stage" aria-label="How a load moves, step by step">
+      <div class="route-copy">
+        <p class="eyebrow" style="margin:0">How a load moves</p>
+        <h2>Every load weighed twice, <em>billed once.</em></h2>
+        <div class="route-count" aria-hidden="true"><div style="overflow:clip;height:1em"><span style="display:block">{steps.map((st) => <b>0{st.n}</b>)}</span></div><small>/ 05</small></div>
+        <div class="route-steps">
+          {steps.map((st) => (<div class="route-step"><h3>{st.title}</h3><p>{st.text}</p><span class="doc">Paper: {st.doc}</span></div>))}
+        </div>
+        <p><a class="btn secondary" href="/how-we-work/">Read the full process</a></p>
+      </div>
+      <div class="route-viz" aria-hidden="true">
+        <svg viewBox="0 0 600 760" preserveAspectRatio="xMidYMid meet">
+          <path class="route-path-bg" d="M90 50 C 330 40, 520 110, 480 250 S 90 330, 130 470 S 470 540, 500 700" />
+          <path class="route-path" pathLength="1" d="M90 50 C 330 40, 520 110, 480 250 S 90 330, 130 470 S 470 540, 500 700" />
+          {steps.map((st) => (<g class="route-node"><circle r="11" /><text>{st.title}</text></g>))}
+          <circle class="route-dot" r="9" cx="90" cy="50" />
+        </svg>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <PinnedSteps>
-        <p class="eyebrow">How a load moves</p>
-        <h2>Every load weighed twice, billed once.</h2>
-        <p><a href="/how-we-work/">Read the full process</a></p>
-      </PinnedSteps>
-    </div>
-  </section>
-
-  <section class="section dark">
+  <section class="section dark trust">
     <div class="container grid cols-2">
       <div><p class="eyebrow">Trust Centre</p><h2>Paperwork that survives an audit.</h2><p class="lead">Who we are, how we operate and what documents you receive with every load.</p><a class="btn secondary" href="/trust-centre/">Open the Trust Centre</a></div>
       <div><CredentialRow label="CIN" value={c.cin} /><CredentialRow label="GSTIN" value={c.gstin} /><CredentialRow label="Udyam" value={c.udyam} /></div>
@@ -73,7 +103,7 @@ import { company as c } from '../data/company.js';
     </div>
   </section>
 
-  <section class="section dark">
-    <div class="container"><h2>Tell us what you lift each month.</h2><p class="lead">Send a short request and we will come back to you.</p><a class="btn primary" href="/contact/">Request a quote</a></div>
+  <section class="closing" data-progress="view">
+    <div class="container"><h2 data-split>Tell us what you <em>lift</em> each month.</h2><p class="lead rv">Send a short request and we will come back to you.</p><a class="btn primary" href="/contact/" data-magnet>Request a quote</a></div>
   </section>
 </Base>

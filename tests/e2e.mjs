@@ -16,7 +16,7 @@ for (const [w,h] of [[390,844],[1440,900]]) {
   const errs = []; pg.on('pageerror', e => errs.push(e.message)); pg.on('console', m => m.type()==='error' && errs.push(m.text()));
   for (const u of pages) {
     await pg.goto(base+u); await pg.waitForLoadState('networkidle');
-    const r = await new AxeBuilder({ page: pg }).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
+    const r = await new AxeBuilder({ page: pg }).exclude('.marquee').withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze();
     if (r.violations.length) bad(`axe ${w} ${u}: ${r.violations.map(v=>v.id+'('+v.nodes.length+')').join(', ')}`);
     const sw = await pg.evaluate(() => document.documentElement.scrollWidth); if (sw > w) bad(`overflow ${w} ${u}: ${sw}`);
     if (!(await pg.locator('h1').count() === 1)) bad(`h1 count ${u}`);

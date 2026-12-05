@@ -33,3 +33,6 @@
 - Fixes found by tests: footer credential text contrast, dimmed pinned steps raised from 30% to 62% opacity, brand link accessible name.
 - Lighthouse mobile (local server, throttled): indexable build 99 / 100 / 100 / 100, LCP 1.4 s, CLS 0.003. Default build scores SEO 63 on purpose (noindex). Remaining notes are server cache/latency settings that depend on the host.
 - Not done: real-device 60 fps trace, Safari/Firefox, Astro 7 upgrade (needs Node 22.23.4).
+
+## Redesign (Dec 2026): cinematic motion pass
+Reference studied: aerukart.com (public pages only; patterns, not code/copy/images). Added Lenis smooth scroll + one rAF engine (`src/scripts/motion.js`), floating glass nav, dark hero with ash particles and 3D strata slabs, marquee, blur-scrub statement, stacking sector panels, pinned route scrollytelling, dark inner-page heroes, cross-page view transitions. Reduced motion / no JS = static visible page. Replaces the earlier CSS-only motion layer. `npm test` passes (axe 15 pages x 2 widths).
