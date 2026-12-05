@@ -99,6 +99,13 @@ function init() {
   const hero = $$('[data-hero]')[0]; let tx = 0, ty = 0, cx = 0, cy = 0;
   if (hero && !coarse) addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; });
 
+  /* 2.5D hero (Three.js, loaded lazily, desktop pointer devices only) */
+  const gl = $$('[data-hero-gl]')[0];
+  if (hero && gl && !coarse && innerWidth >= 900) {
+    const run = () => import('./hero3d.js').then((m) => m.mountHero3d(hero, gl, JSON.parse(gl.dataset.layers))).catch(() => {});
+    (window.requestIdleCallback ?? ((f) => setTimeout(f, 300)))(run);
+  }
+
   /* magnetic buttons */
   if (!coarse) $$('[data-magnet]').forEach((b) => {
     b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.25}px ${(e.clientY - r.top - r.height / 2) * 0.35}px`; });

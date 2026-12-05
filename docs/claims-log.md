@@ -22,3 +22,6 @@ No reply-time promise, tolerance number, tonnage, client, award or price is publ
 | 12 | Article: weighbridge | Loaded and empty bulker weighed; net = difference; differences looked at the same day; three papers per load | KT SOP | Operations |
 | 13 | Footer, Trust Centre | Company numbers appear only when filled in `src/data/company.js` | You / CA | CA |
 | 14 | Thank-you, Contact | A reply-time promise appears only if `replyTime` is set | Team | Sales owner |
+
+## Imagery (2026-12-05)
+Hero and fly-ash sector images were supplied by the business owner. They carry an AI-generator watermark (cropped off) and one shows a third-party company name on a silo (cropped out of the sector use; the hero crop does not include it). Treat as illustrative: footer says so. Replace with real photographs before launch and never imply a relationship with any company shown. Owner: business owner.

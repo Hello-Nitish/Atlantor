@@ -117,6 +117,20 @@
   .slab.s3{--z:70;background:linear-gradient(135deg,rgba(242,169,0,.95),rgba(217,145,0,.8));box-shadow:0 0 80px rgba(242,169,0,.35),inset 0 0 30px rgba(255,255,255,.25)}
   @keyframes float{50%{translate:0 -14px}}
 
+  /* hero photo: 2.5D (WebGL) with static CSS-drift fallback */
+  .hero-media{position:absolute;inset:0;z-index:-3;overflow:clip;background:var(--ink-950)}
+  .hero-bg{position:absolute;inset:-7% 0;width:100%;height:114%;object-fit:cover;object-position:60% 55%}
+  .hero-gl{position:absolute;inset:0;opacity:0;transition:opacity .9s var(--ease-out)}
+  .hero.gl .hero-gl{opacity:1}
+  .hero.gl .hero-bg{opacity:0;transition:opacity .01s linear .9s}
+  .hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,11,22,.92) 0%,rgba(4,11,22,.66) 36%,rgba(4,11,22,.12) 72%),linear-gradient(0deg,var(--ink-950),transparent 26%),linear-gradient(180deg,rgba(4,11,22,.55),transparent 22%)}
+  .hero .hero-in{grid-template-columns:1fr!important}
+  .hero .stack{max-width:640px}
+  .hero .ash{opacity:.55}
+  .stack-card .photo-art{inset:-10% 0}
+  .stack-card .photo-art img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+  .stack-card.fa::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(4,11,22,.88),rgba(4,11,22,.15) 60%)}
+
   /* marquee */
   .marquee{background:var(--ink-950);color:var(--white);overflow:clip;border-block:1px solid rgba(255,255,255,.1);padding-block:clamp(20px,3vw,36px)}
   .marquee .track{display:flex;width:max-content;gap:clamp(28px,4vw,64px);animation:marq 38s linear infinite;font:700 clamp(2rem,1rem + 4vw,4.5rem)/1 var(--font-head);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}

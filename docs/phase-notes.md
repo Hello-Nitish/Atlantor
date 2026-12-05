@@ -39,3 +39,6 @@ Reference studied: aerukart.com (public pages only; patterns, not code/copy/imag
 
 ## Animation craft pass (Designer: review/animate standards)
 Audit against the ten standards: strong ease-out token, hover motion gated to real hover devices, press feedback, popover menu scales from its trigger (12ms in/out budget 200/120ms, @starting-style), staggered card grids, header and hero entrances, underline-draw links, field focus ring, reduced motion keeps instant state changes. Scroll scrub now writes straight to the words instead of cascading a parent variable.
+
+## 2.5D hero (Three.js, Designer threejs-parallax)
+Hero photo = three stacked planes (full picture + two feathered-alpha copies) moved by pointer and scroll at different rates. `src/scripts/hero3d.js`, lazy-loaded only on desktop pointer devices with WebGL and motion allowed (three.js ~ separate chunk, not in the main bundle); everything else shows the static image with a CSS drift. True cut-out layers (separate PNGs of the truck, trees, sky) would give stronger depth: ask the designer/photographer for them or mask with PhotoCraft. Sector card for fly ash uses the silo image (cropped above third-party signage).
