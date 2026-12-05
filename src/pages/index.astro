@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Steps from '../components/Steps.astro';
+import Partners from '../components/Partners.astro';
 import Strata from '../components/Strata.astro';
 import { steps } from '../data/steps.js';
 import CredentialRow from '../components/CredentialRow.astro';
@@ -86,12 +87,14 @@ import { company as c } from '../data/company.js';
     </div>
   </section>
 
-  <section class="section">
-    <div class="container grid cols-2">
-      <div><p class="eyebrow">Why Atlantor</p><h2>The part that holds everything up.</h2>
-        <p>Atlas carried the sky. In old buildings, carved figures called Atlantes stand in for columns and carry the weight above. Good work often hides in the part that holds everything up. We took the name for that reason.</p>
-        <p><a href="/about/">About Atlantor</a></p></div>
-      <div class="card"><Photo slot="portrait-murugesan" ratio="4 / 5" label="Portrait to come" alt="Murugesan Ramasamy" /><h3 style="margin-top:var(--sp-4)">Murugesan Ramasamy</h3><p>Official Partner. Biography to be added after approval.</p></div>
+  <section class="section why">
+    <div class="container">
+      <p class="eyebrow">Why Atlantor</p>
+      <h2>The part that holds <em>everything up.</em></h2>
+      <p class="lead">Atlas carried the sky. In old buildings, carved figures called Atlantes stand in for columns and carry the weight above. Good work often hides in the part that holds everything up. We took the name for that reason.</p>
+      <p class="eyebrow" style="margin-top:var(--sp-8)">Three partners, one foundation</p>
+      <Partners />
+      <p><a href="/about/">About Atlantor</a></p>
     </div>
   </section>
 

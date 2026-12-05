@@ -53,7 +53,7 @@ function init() {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  $$('.rv, [data-split], [data-r]').forEach((el) => io.observe(el));
+  $$('.rv, .rv-card, [data-split], [data-r]').forEach((el) => io.observe(el));
 
   /* hero entrance once fonts are ready */
   const go = () => requestAnimationFrame(() => root.classList.add('ready'));

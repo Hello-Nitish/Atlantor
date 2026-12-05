@@ -12,3 +12,7 @@
 | 8 | CA and Murugesan review of `docs/copy-deck.md` against `docs/claims-log.md` | Gate 3 | waiting |
 | 9 | Engineer review of the fly ash FAQ and the 2 draft articles | claims 4, 11 | waiting |
 | 10 | Operations confirm the 5-step wording and any tolerance figure | claims 2, 3, 12 | waiting |
+
+
+## Partners (added 2026-12-05)
+Names are live on the site (Sanjay Karthik S, Murugesan Ramasamy, Pelluru Keerthan), all as "Partner". Still needed from each: approved title, 2-line bio, portrait photo, and confirmation whether Murugesan keeps the "Official Partner" designation. Edit `src/data/partners.js`.

@@ -1,0 +1,13 @@
+---
+import { partners } from '../data/partners.js';
+---
+<ul class="partners" data-no-rv>
+  {partners.map((p, i) => (
+    <li class="partner rv-card" style={`--i:${i};--tone:var(--${p.tone})`}>
+      <span class="mono-i" aria-hidden="true">{p.initials}</span>
+      <h3>{p.name}</h3>
+      <p class="role">{p.role}</p>
+      <p class="bio">{p.bio ?? 'Biography to be added after approval.'}</p>
+    </li>
+  ))}
+</ul>
