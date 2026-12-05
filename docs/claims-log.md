@@ -25,3 +25,6 @@ No reply-time promise, tolerance number, tonnage, client, award or price is publ
 
 ## Imagery (2026-12-05)
 Hero and fly-ash sector images were supplied by the business owner. They carry an AI-generator watermark (cropped off) and one shows a third-party company name on a silo (cropped out of the sector use; the hero crop does not include it). Treat as illustrative: footer says so. Replace with real photographs before launch and never imply a relationship with any company shown. Owner: business owner.
+
+## Imagery round 2 (2026-12-05)
+Four more owner-supplied images (silo tanker, plant overview, weighbridge, documents). All show NTPC / NTECL-Vallur names; the documents image also shows a fake-looking "NTECL" gate pass. Used only as crops that exclude the names (tanker at silo, weighbridge with a small tank emblem blurred). NOT used: plant overview (names on silos), documents image (third-party name on a document, garbled text: would read as a fabricated record). All illustrative, disclosed in footer. Replace with real photos before launch; never imply a relationship with NTPC/NTECL.

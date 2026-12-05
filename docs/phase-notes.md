@@ -45,3 +45,6 @@ Hero photo = three stacked planes (full picture + two feathered-alpha copies) mo
 
 ## Parallax photo heroes on inner pages
 `PageHero photo="plant|yard"` adds the same 3-layer Three.js hero (static image + CSS drift fallback). Used on About, How we work, Fly ash (plant) and Sectors, Who we serve, Contact (yard). Deliberately NOT used on Stones, Projects, Insights, Trust Centre or legal pages: no matching real imagery yet, and a fly-ash photo there would mislead. Crops avoid the third-party signage in the silo image.
+
+## Parallax v2
+Four layers per picture (base + three feathered bands), dolly zoom on scroll (near layers grow faster), idle sway, two depths of drifting dust, stronger pointer travel. Sets: hero, yard, plant, weigh in `public/img/page/`; regenerate with the same band recipe when real photos arrive (true cut-outs would replace the bands).

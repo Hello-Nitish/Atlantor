@@ -12,8 +12,8 @@ const base = import.meta.env.BASE_URL;
 <Base title="ATLANTOR" description="One foundation, all sectors. Dependable fly ash supply and logistics for Chennai builders.">
   <section class="hero dark" data-hero>
     <div class="hero-media" aria-hidden="true">
-      <img class="hero-bg" data-parallax="0.06" src="/img/hero/base.webp" width="1920" height="1286" alt="" fetchpriority="high" decoding="async" />
-      <div class="hero-gl" data-hero-gl data-layers={JSON.stringify([`${base}img/hero/base.webp`, `${base}img/hero/mid.webp`, `${base}img/hero/fore.webp`])}></div>
+      <img class="hero-bg" data-parallax="0.06" src="/img/page/hero-base.webp" width="1920" height="1286" alt="" fetchpriority="high" decoding="async" />
+      <div class="hero-gl" data-hero-gl data-layers={JSON.stringify(['base', 'l1', 'l2', 'l3'].map((x) => `${base}img/page/hero-${x}.webp`))}></div>
       <div class="hero-shade"></div>
     </div>
     <canvas class="ash" aria-hidden="true"></canvas>
