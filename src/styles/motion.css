@@ -16,7 +16,7 @@
   .site-header.solid .bar{background:rgba(4,11,22,.82)}
   .site-header .brand{color:var(--white)}.site-header .brand .wm{font-size:1.05rem}
   .site-header .menu-btn{color:var(--white);border-color:rgba(255,255,255,.3);border-radius:999px;background:transparent}
-  .site-header .nav{background:var(--ink-900);border:1px solid rgba(255,255,255,.14);border-radius:20px;inset:76px 14px auto auto}
+  @media (max-width:899.98px){.site-header .nav{background:var(--ink-900);border:1px solid rgba(255,255,255,.14);border-radius:20px;inset:76px 14px auto auto}}
   .site-header .nav a{color:var(--on-dark)}
   .site-header .nav .btn{display:inline-flex;width:100%;color:var(--navy-900);margin-top:var(--sp-3)}
   @media (min-width:900px){
@@ -25,6 +25,7 @@
     .site-header .nav a:not(.btn):hover::after,.site-header .nav a[aria-current="page"]::after{transform:scaleX(1)}
     .site-header .nav a[aria-current="page"]{text-decoration:none}
     .site-header .nav .btn{width:auto;margin:0;min-height:44px;border-radius:999px;padding:8px 22px}
+    .site-header .nav,.site-header .nav[popover]{background:none;border:0;border-radius:0;padding:0}
     .site-header .nav ul{gap:var(--sp-5)}
   }
   .btn{border-radius:999px}

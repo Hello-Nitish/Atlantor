@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Steps from '../components/Steps.astro';
+import DocStack from '../components/DocStack.astro';
 import Partners from '../components/Partners.astro';
 import Strata from '../components/Strata.astro';
 import { steps } from '../data/steps.js';
@@ -88,6 +89,7 @@ const base = import.meta.env.BASE_URL;
       <div><p class="eyebrow">Trust Centre</p><h2>Paperwork that survives an audit.</h2><p class="lead">Who we are, how we operate and what documents you receive with every load.</p><a class="btn secondary" href="/trust-centre/">Open the Trust Centre</a></div>
       <div><CredentialRow label="CIN" value={c.cin} /><CredentialRow label="GSTIN" value={c.gstin} /><CredentialRow label="Udyam" value={c.udyam} /></div>
     </div>
+    <div class="container" style="margin-top:var(--sp-8)"><p class="eyebrow">The paper trail</p><h2>Five sheets, one load.</h2><DocStack /></div>
   </section>
 
   <section class="section why">
