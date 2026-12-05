@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import Steps from '../components/Steps.astro';
+import PinnedSteps from '../components/PinnedSteps.astro';
 import CredentialRow from '../components/CredentialRow.astro';
 ---
 <Base title="ATLANTOR" description="One foundation, all sectors. Dependable fly ash supply and logistics for Chennai builders.">
   <section class="hero dark">
+    <div class="hero-strata" aria-hidden="true"><span></span><span></span></div>
     <div class="container grid cols-2">
       <div class="stack">
         <p class="eyebrow">One foundation · All sectors</p>
@@ -13,7 +14,7 @@ import CredentialRow from '../components/CredentialRow.astro';
         <p class="lead">Dependable dry fly ash logistics for Chennai's brick, block and concrete makers.</p>
         <div class="actions"><a class="btn primary" href="/contact/">Request a quote</a><a class="btn secondary" href="/how-we-work/">See how it works</a></div>
       </div>
-      <Photo ratio="4 / 5" label="Photograph to come: bulker at the silo" />
+      <div class="hero-photo"><Photo ratio="4 / 5" label="Photograph to come: bulker at the silo" /></div>
     </div>
   </section>
 
@@ -30,7 +31,7 @@ import CredentialRow from '../components/CredentialRow.astro';
     <div class="container">
       <p class="eyebrow">Sectors</p>
       <h2>Where we work</h2>
-      <div class="grid cols-2">
+      <div class="grid cols-2 sectors">
         <a class="card panel" href="/sectors/fly-ash/"><Photo ratio="3 / 2" label="Photograph to come: dry fly ash" /><p class="status" style="margin-top:var(--sp-4)">Live</p><h3>Fly ash</h3><p>Lifting, loading, weighing and invoicing dry fly ash for brick, block and concrete makers.</p></a>
         <a class="card panel soon" href="/sectors/stones-aggregate/"><Photo ratio="3 / 2" label="Photograph to come" /><p class="status" style="margin-top:var(--sp-4)">Coming soon</p><h3>Stones and aggregate</h3><p>This sector is being prepared. Tell us what you need.</p></a>
       </div>
@@ -39,10 +40,11 @@ import CredentialRow from '../components/CredentialRow.astro';
 
   <section class="section">
     <div class="container">
-      <p class="eyebrow">How a load moves</p>
-      <h2>Every load weighed twice, billed once.</h2>
-      <Steps />
-      <p style="margin-top:var(--sp-5)"><a href="/how-we-work/">Read the full process</a></p>
+      <PinnedSteps>
+        <p class="eyebrow">How a load moves</p>
+        <h2>Every load weighed twice, billed once.</h2>
+        <p><a href="/how-we-work/">Read the full process</a></p>
+      </PinnedSteps>
     </div>
   </section>
 

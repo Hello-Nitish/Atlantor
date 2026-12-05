@@ -11,3 +11,10 @@
 - Contact form is disabled until `PUBLIC_FORM_ENDPOINT` is set (Phase 5). No data is sent anywhere.
 - Evidence: build exit 0; `check:tokens` OK; `check:links` OK (17 pages); overflow and single-h1 check across 16 pages at 390/768/1024/1440 (browser pane); `docs/test-evidence/home-1440.png`.
 - Not yet done: axe/keyboard/screen-reader pass, Lighthouse, real copy and photos, mobile call/WhatsApp bar (needs real numbers; CSS exists, unused).
+
+## Phase 3 (2026-12-05)
+- Host-agnostic build: `BASE_PATH`/`SITE_URL` env, `scripts/apply-base.mjs` prefixes root-relative links for GitHub project sites; `.github/workflows/pages.yml`; `vercel.json`; `docs/hosting.md`. Verified with and without BASE_PATH (link check OK both ways).
+- Motion in `src/styles/motion.css`: M1 hero depth, M2 entrance, M3 section rise, M4 second sector panel offset, M5 pinned steps (>=1024 px), M7 card lift and photo zoom. M6 deferred (needs a real photo). Pure CSS, zero JS, `@supports` + `prefers-reduced-motion: no-preference`.
+- Evidence: browser-pane checks (M1 photo +31 px / strata -31 px at 500 px scroll; M5 focus opacity 1.0 on the step in view; sticky head), mobile 390 px: M1/M4/M5 off, no overflow; reduced-motion screenshot `docs/test-evidence/home-reduced-motion-1440.png`.
+- Size: home HTML 8 KB, CSS 16 KB, JS 0 B (only the Latin font subsets are fetched).
+- Not yet done: 60 fps trace on a real mid-range Android, Safari/Firefox check (fallback is the static page), axe/keyboard/screen-reader pass.

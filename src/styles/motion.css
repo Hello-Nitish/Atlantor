@@ -1,6 +1,41 @@
 @layer motion {
-  /* Phase 3 adds effects M1-M7 here, inside @supports. Phase 1 ships only the reduced-motion guard. */
-  @media (prefers-reduced-motion: reduce){
-    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  /* Plan section 7. Every effect: no-preference only, feature-detected, transform/opacity only, with a static fallback.
+     M6 (closing image) waits for a real photo. Reduced motion: nothing here applies. */
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes rise-in { from { opacity:0; transform:translateY(16px) } to { opacity:1; transform:none } }
+    @keyframes sec-rise { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:none } }
+    @keyframes depth-slow { to { transform:translateY(48px) } }
+    @keyframes depth-fast { to { transform:translateY(-48px) } }
+    @keyframes offset-in { from { transform:translateY(40px) } to { transform:none } }
+    @keyframes step-focus { 0% { opacity:.3 } 40%,60% { opacity:1 } 100% { opacity:.3 } }
+
+    /* M2 entrance: hero copy, once on load */
+    .hero .stack { animation: rise-in 400ms var(--ease-out) both; }
+
+    /* M7 micro-interactions */
+    .card { transition: transform var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out); }
+    .card:hover { transform: translateY(-2px); border-color: var(--ash-400); }
+    .card .photo { transition: transform var(--t-fast) var(--ease-out); }
+    .card:hover .photo { transform: scale(1.02); }
+
+    @supports (animation-timeline: view()) {
+      /* M3 section rise: direct children of section containers (hero and footer excluded) */
+      main .section > .container > * {
+        animation: sec-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+      @media (min-width: 768px) {
+        /* M1 hero depth: photo slower than the page, strata faster, headline steady */
+        .hero-photo { animation: depth-slow linear both; animation-timeline: scroll(root); animation-range: 0px 100vh; }
+        .hero-strata { animation: depth-fast linear both; animation-timeline: scroll(root); animation-range: 0px 100vh; }
+        /* M4 sector panels: second panel enters offset */
+        .sectors .card:nth-child(2) { animation: offset-in linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+      }
+      @media (min-width: 1024px) {
+        /* M5 pinned sequence: the step in focus is fully visible */
+        .pinned .step { animation: step-focus linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+      }
+    }
   }
 }
