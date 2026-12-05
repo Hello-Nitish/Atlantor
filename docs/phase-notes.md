@@ -36,3 +36,6 @@
 
 ## Redesign (Dec 2026): cinematic motion pass
 Reference studied: aerukart.com (public pages only; patterns, not code/copy/images). Added Lenis smooth scroll + one rAF engine (`src/scripts/motion.js`), floating glass nav, dark hero with ash particles and 3D strata slabs, marquee, blur-scrub statement, stacking sector panels, pinned route scrollytelling, dark inner-page heroes, cross-page view transitions. Reduced motion / no JS = static visible page. Replaces the earlier CSS-only motion layer. `npm test` passes (axe 15 pages x 2 widths).
+
+## Animation craft pass (Designer: review/animate standards)
+Audit against the ten standards: strong ease-out token, hover motion gated to real hover devices, press feedback, popover menu scales from its trigger (12ms in/out budget 200/120ms, @starting-style), staggered card grids, header and hero entrances, underline-draw links, field focus ring, reduced motion keeps instant state changes. Scroll scrub now writes straight to the words instead of cascading a parent variable.

@@ -45,9 +45,12 @@ function init() {
   $$('[data-split]').forEach((el) => split(el, 'w'));
   $$('[data-scrub]').forEach((el) => split(el, 'sw'));
 
+  /* card grids: each card enters on its own, staggered (not the grid as one block) */
+  $$('main .grid').forEach((g) => { [...g.children].filter((c) => c.matches('.card, .panel')).forEach((c, i) => { c.classList.add('rv-card'); c.style.setProperty('--i', i); }); });
+
   /* auto reveal for section content */
   $$('main .section > .container > *, main .page-hero .container > *:not(h1), main .section.dark .container > *').forEach((el, k) => {
-    if (el.closest('.route-stage, .stack-track, [data-no-rv]')) return;
+    if (el.closest('.route-stage, .stack-track, [data-no-rv]') || el.matches('.grid') && el.querySelector(':scope > .rv-card')) return;
     el.classList.add('rv');
   });
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -61,7 +64,7 @@ function init() {
   setTimeout(go, 1200);
 
   /* measurements */
-  const prog = $$('[data-progress]').map((el) => ({ el, mode: el.dataset.progress }));
+  const prog = $$('[data-progress]').map((el) => ({ el, mode: el.dataset.progress, words: $$('.sw', el) }));
   const par = $$('[data-parallax]').map((el) => ({ el, s: parseFloat(el.dataset.parallax) || 0.1 }));
   let vh = innerHeight; const geo = new Map();
   function measure() {
@@ -128,15 +131,25 @@ function init() {
   function frame(t) {
     lenis.raf(t);
     const y = scrollY; const dy = y - lastY;
-    for (const { el, mode } of prog) {
+    for (const { el, mode, words } of prog) {
       const g = geo.get(el); if (!g) continue; let p;
       if (mode === 'pin') p = clamp((y - g.top) / Math.max(1, g.h - vh));
       else if (mode === 'read') p = clamp((vh * 0.9 - (g.top - y)) / (vh * 0.45 + g.h));
       else p = clamp((vh - (g.top - y)) / (vh + g.h));
+      if (words.length) {
+        const q = Math.round(p * 200);
+        if (el._q !== q) { el._q = q; const n = words.length;
+          words.forEach((w, i) => { const k = clamp((p * (n + 6) - i) / 5); w.style.opacity = (0.14 + 0.86 * k).toFixed(3); w.style.filter = k < 0.995 ? `blur(${((1 - k) * 9).toFixed(1)}px)` : 'none'; }); }
+        continue;
+      }
       if (el._p !== p) { el._p = p; el.style.setProperty('--p', p.toFixed(4)); if (routeAPI && el.classList.contains('route')) routeAPI(p); }
     }
     for (const { el, s } of par) { const g = geo.get(el); if (!g) continue; const c = g.top + g.h / 2 - y - vh / 2; if (c > -vh * 1.5 && c < vh * 1.5) el.style.transform = `translate3d(0,${(-c * s).toFixed(1)}px,0)`; }
-    if (hero) { cx = lerp(cx, tx, 0.06); cy = lerp(cy, ty, 0.06); hero.style.setProperty('--rx', cx.toFixed(3)); hero.style.setProperty('--ry', cy.toFixed(3)); hero.style.setProperty('--hp', clamp(y / vh).toFixed(3)); }
+    if (hero && y < vh * 1.2) {
+      cx = lerp(cx, tx, 0.06); cy = lerp(cy, ty, 0.06);
+      const key = `${cx.toFixed(3)}|${cy.toFixed(3)}|${clamp(y / vh).toFixed(3)}`;
+      if (key !== hero._k) { hero._k = key; hero.style.setProperty('--rx', cx.toFixed(3)); hero.style.setProperty('--ry', cy.toFixed(3)); hero.style.setProperty('--hp', clamp(y / vh).toFixed(3)); }
+    }
     if (header) { header.classList.toggle('away', y > 240 && dy > 2); if (dy < -2 || y < 240) header.classList.remove('away'); header.classList.toggle('solid', y > 40); }
     if (bar) bar.style.transform = `scaleX(${clamp(y / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4)})`;
     lastY = y; ash?.(t); requestAnimationFrame(frame);
