@@ -51,3 +51,6 @@ Four layers per picture (base + three feathered bands), dolly zoom on scroll (ne
 
 ## Illustrated paper trail
 `DocStack.astro` on How we work: five sheets (one per step) fan out as you scroll. Placeholder lines only, no invented figures, names or third-party marks; replaces the unusable documents photo.
+
+## Lighthouse after redesign (mobile, local server, indexable build)
+Home 100/100/100/100 (LCP 1.2 s). About 99/100/100/100, How we work 99/100/100/100, Sectors 99/100/100/100 (LCP 2.3 s), Contact 99/100/100/100 (LCP 2.3 s). Fixes: marquee contrast (track background), card link names, lighter hero base images. Remaining notes are host cache headers. Evidence JSON in docs/test-evidence/lh-*.json.
