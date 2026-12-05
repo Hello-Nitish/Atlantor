@@ -7,7 +7,7 @@
     @keyframes depth-slow { to { transform:translateY(48px) } }
     @keyframes depth-fast { to { transform:translateY(-48px) } }
     @keyframes offset-in { from { transform:translateY(40px) } to { transform:none } }
-    @keyframes step-focus { 0% { opacity:.3 } 40%,60% { opacity:1 } 100% { opacity:.3 } }
+    @keyframes step-focus { 0% { opacity:.62 } 40%,60% { opacity:1 } 100% { opacity:.62 } }
 
     /* M2 entrance: hero copy, once on load */
     .hero .stack { animation: rise-in 400ms var(--ease-out) both; }

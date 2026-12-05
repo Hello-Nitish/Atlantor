@@ -25,3 +25,11 @@
 - Insights: content collection + article template (reviewed date, sources, disclaimer). Two draft articles; drafts are excluded from the public build and shown only with `PUBLIC_INCLUDE_DRAFTS=1`.
 - `npm run copy-deck` writes `docs/copy-deck.md` (19 pages, about 2,400 words) for the claims review.
 - Blocked on your inputs (docs/inputs-needed.md). Gate 3 cannot pass until the claims are signed.
+
+## Phase 5: SEO, security, tests (done)
+- Meta/OG/canonical, Organization and Article JSON-LD, sitemap (only when `SITE_URL` set), robots.txt (blocks everything until `PUBLIC_INDEXABLE=1`), noindex on thank-you, 404 and draft articles, favicon and 1200x630 OG image (placeholders, no logo).
+- CSP via meta, plus header files for Vercel (`vercel.json`) and Cloudflare/Netlify (`public/_headers`). GitHub Pages cannot set headers; the meta CSP still applies.
+- `npm test`: axe (WCAG 2.2 AA) on 15 pages at 390 and 1440 px, one h1 per page, no horizontal overflow, no console errors, skip link first, reduced motion has zero animations; screenshots in `docs/test-evidence/`. Axe runs in reduced-motion mode because it samples mid-animation frames.
+- Fixes found by tests: footer credential text contrast, dimmed pinned steps raised from 30% to 62% opacity, brand link accessible name.
+- Lighthouse mobile (local server, throttled): indexable build 99 / 100 / 100 / 100, LCP 1.4 s, CLS 0.003. Default build scores SEO 63 on purpose (noindex). Remaining notes are server cache/latency settings that depend on the host.
+- Not done: real-device 60 fps trace, Safari/Firefox, Astro 7 upgrade (needs Node 22.23.4).

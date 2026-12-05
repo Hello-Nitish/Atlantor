@@ -31,9 +31,9 @@
   .btn[disabled]{opacity:.5;cursor:not-allowed}
   /* Credential row */
   .cred{display:grid;grid-template-columns:1fr auto;gap:var(--sp-3);padding:var(--sp-3) 0;border-bottom:var(--line);align-items:center}
-  .section.dark .cred{border-color:rgba(255,255,255,.18)}
+  .section.dark .cred,.site-footer .cred{border-color:rgba(255,255,255,.18)}
   .cred .k{font-family:var(--font-head);font-weight:600}
-  .cred .v{color:var(--ash-600)}.section.dark .cred .v{color:var(--on-dark-muted)}
+  .cred .v{color:var(--ash-600)}.section.dark .cred .v,.site-footer .cred .v{color:var(--on-dark-muted)}
   .badge{font:600 .75rem var(--font-head);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:var(--radius)}
   .badge.ok{background:var(--green-600);color:var(--white)}
   .badge.todo{background:var(--ash-200);color:var(--ash-800)}

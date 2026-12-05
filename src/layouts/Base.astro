@@ -9,7 +9,17 @@ import '../styles/motion.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { company as c } from '../data/company.js';
-const { title, description = '', noindex = true } = Astro.props;
+const { title, description = '', noindex = false, jsonLd = null, ogType = 'website' } = Astro.props;
+// Hidden from search engines until PUBLIC_INDEXABLE=1 is set at deploy time (Gate 4).
+const indexable = import.meta.env.PUBLIC_INDEXABLE === '1' && !noindex;
+const analytics = import.meta.env.PUBLIC_ANALYTICS_DOMAIN; // Plausible domain, optional
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : null;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ogImage = site ? new URL(`${base}/og-image.png`, site).href : null;
+const isHome = Astro.url.pathname === import.meta.env.BASE_URL;
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'ATLANTOR', slogan: 'The strength beneath every structure', ...(site && { url: site.href }), ...(c.email && { email: c.email }), ...(c.phoneTel && { telephone: c.phoneTel }) };
+const csp = ["default-src 'self'", "img-src 'self' data:", "style-src 'self' 'unsafe-inline'", analytics ? "script-src 'self' https://plausible.io" : "script-src 'self'", analytics ? "connect-src 'self' https://plausible.io" : "connect-src 'self'", "form-action 'self' https:", "base-uri 'self'"].join('; ');
 ---
 <!doctype html>
 <html lang="en">
@@ -18,8 +28,21 @@ const { title, description = '', noindex = true } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content="ATLANTOR" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0A1B33" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(org)} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {analytics && <script defer data-domain={analytics} src="https://plausible.io/js/script.js"></script>}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

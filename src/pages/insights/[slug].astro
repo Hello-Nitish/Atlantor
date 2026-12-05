@@ -11,7 +11,7 @@ const { a } = Astro.props;
 const { Content } = await render(a);
 const fmt = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
-<Base title={a.data.title} description={a.data.summary}>
+<Base title={a.data.title} description={a.data.summary} noindex={a.data.draft} ogType="article" jsonLd={{ '@context': 'https://schema.org', '@type': 'Article', headline: a.data.title, description: a.data.summary, datePublished: a.data.date.toISOString(), dateModified: a.data.reviewed.toISOString(), author: { '@type': 'Organization', name: 'ATLANTOR' } }}>
   <PageHero crumbs={[{label:'Insights',href:'/insights/'},{label:a.data.category}]} eyebrow={a.data.category} title={a.data.title}>
     <p class="lead">Reviewed on {fmt(a.data.reviewed)}.</p>
     {a.data.draft && <p class="notice"><b>Draft, not for publication.</b> {a.data.verify}</p>}

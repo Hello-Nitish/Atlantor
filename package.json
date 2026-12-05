@@ -14,11 +14,18 @@
     "check:links": "node scripts/check-links.mjs",
     "build:pages": "astro build && node scripts/apply-base.mjs",
     "check": "npm run check:tokens && npm run build:pages && npm run check:links",
-    "copy-deck": "node scripts/copy-deck.mjs"
+    "copy-deck": "node scripts/copy-deck.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "test": "npm run check && node tests/e2e.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource-variable/source-sans-3": "^5.3.1",
     "astro": "^6.4.8"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "playwright-core": "^1.65.2"
   }
 }
