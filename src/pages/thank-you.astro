@@ -1,7 +1,0 @@
----
-import Base from '../layouts/Base.astro';
-import { company as c } from '../data/company.js';
----
-<Base title="Thank you" noindex>
-  <section class="section"><div class="container"><h1>Thank you.</h1><p>We have your request and will reply{c.replyTime ? ` ${c.replyTime}` : ''}.</p><div class="actions">{c.whatsapp && <a class="btn secondary" href={`https://wa.me/${c.whatsapp}`}>Chat on WhatsApp</a>}<a class="btn primary" href="/">Back to home</a></div></div></section>
-</Base>
