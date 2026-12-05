@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+const planned = ['What is dry fly ash, and why does concrete use it?','Fly ash bricks and blocks: what makers need to know','The fly ash notification, explained in plain English','Why fly ash must travel in sealed pneumatic bulkers','How weighbridge reconciliation protects buyer and supplier','Freight is the real cost of fly ash','Where Tamil Nadu\'s fly ash comes from','How to read an e-auction on the state tender portal','Documents a brick unit needs to hold a fly ash allotment','GST on fly ash and your invoice'];
+---
+<Base title="Insights" description="Plain-English notes on fly ash, logistics, rules and markets.">
+  <PageHero crumbs={[{label:'Insights'}]} eyebrow="Insights" title="Know exactly what moves." lead="Ten launch articles are in preparation. Each will cite its sources and show the date it was reviewed." />
+  <section class="section"><div class="container"><h2>Planned articles</h2><ol class="list-plain">{planned.map((t) => <li>{t} <span class="tag">In preparation</span></li>)}</ol></div></section>
+</Base>

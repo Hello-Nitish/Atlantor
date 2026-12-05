@@ -1,0 +1,5 @@
+---
+// Honest placeholder: no stock photo is shown until a licensed or real photograph is supplied.
+const { ratio = '16 / 9', label = 'Photograph to come' } = Astro.props;
+---
+<div class="photo" style={`aspect-ratio:${ratio}`} role="img" aria-label={label}><span>{label}</span></div>

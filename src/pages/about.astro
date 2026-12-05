@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+---
+<Base title="About ATLANTOR: the name and the group" description="Why we are called Atlantor, what we do, and what we do not do.">
+  <PageHero crumbs={[{label:'About'}]} eyebrow="About" title="Why the name Atlantor." lead="Strong, enduring, the part that supports." />
+  <section class="section"><div class="container grid cols-2"><div class="stack">
+    <p>In Greek myth Atlas, a Titan, holds up the sky. In classical architecture, figures called Atlantes are carved men that stand in place of columns and carry the weight of the structure above.</p>
+    <p>The name keeps that root: strong, enduring, the part that supports. The company aims to be the load-bearing part of someone else's building.</p></div>
+    <Photo ratio="4 / 3" label="Photograph to come" /></div></section>
+  <section class="section alt"><div class="container grid cols-2">
+    <div><h2>What we do</h2><ul class="list-plain"><li>Lift, load, weigh and invoice dry fly ash for licensed customers.</li><li>Keep every load documented from gate pass to invoice.</li><li>Add sectors only when we can run them properly.</li></ul></div>
+    <div><h2>What we do not do</h2><ul class="list-plain"><li>We do not sell quota allotments.</li><li>We do not claim clients, tonnage or awards we cannot prove.</li><li>We do not publish prices or promises we cannot keep.</li></ul></div>
+  </div></section>
+  <section class="section"><div class="container"><h2>Values</h2><div class="grid cols-3"><div class="panel"><h3>Steady</h3><p>Calm work, no hype. Strength shown by restraint.</p></div><div class="panel"><h3>Exact</h3><p>Units, dates and sources on every number.</p></div><div class="panel"><h3>Accountable</h3><p>Named people, named documents, a clear way to raise a problem.</p></div></div></div></section>
+  <section class="section alt"><div class="container grid cols-2"><div><h2>Leadership</h2><p>Murugesan Ramasamy, Official Partner. Approved biography and title to be added.</p></div><Photo ratio="4 / 5" label="Portrait to come" /></div></section>
+</Base>

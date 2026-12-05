@@ -1,0 +1,11 @@
+---
+import { steps } from '../data/steps.js';
+---
+<ol class="steps">
+  {steps.map((s) => (
+    <li class="step">
+      <span class="n">{s.n}</span>
+      <div><h3>{s.title}</h3><p>{s.text}</p><p class="doc">Paper: {s.doc}</p></div>
+    </li>
+  ))}
+</ol>

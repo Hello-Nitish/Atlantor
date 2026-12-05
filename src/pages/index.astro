@@ -1,12 +1,76 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Steps from '../components/Steps.astro';
+import CredentialRow from '../components/CredentialRow.astro';
 ---
-<Base title="ATLANTOR" description="One foundation, all sectors.">
+<Base title="ATLANTOR" description="One foundation, all sectors. Dependable fly ash supply and logistics for Chennai builders.">
+  <section class="hero dark">
+    <div class="container grid cols-2">
+      <div class="stack">
+        <p class="eyebrow">One foundation · All sectors</p>
+        <h1>The strength beneath every structure.</h1>
+        <p class="lead">Dependable dry fly ash logistics for Chennai's brick, block and concrete makers.</p>
+        <div class="actions"><a class="btn primary" href="/contact/">Request a quote</a><a class="btn secondary" href="/how-we-work/">See how it works</a></div>
+      </div>
+      <Photo ratio="4 / 5" label="Photograph to come: bulker at the silo" />
+    </div>
+  </section>
+
   <section class="section">
     <div class="container">
-      <p class="eyebrow">Under construction</p>
-      <h1>The strength beneath every structure.</h1>
-      <p>Phase 1 design system is built. The home page is built in Phase 2 and shown to you at Gate 2. See the <a href="/styleguide/">style guide</a>.</p>
+      <p class="eyebrow">Atlantor</p>
+      <h2>One foundation. All sectors.</h2>
+      <p class="lead">We start with what we can prove: fly ash lifted, weighed and documented. Other sectors follow only when we can do them properly.</p>
+      <div class="brand-moment" aria-hidden="true"><span class="atlr">ATLR</span></div>
     </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <p class="eyebrow">Sectors</p>
+      <h2>Where we work</h2>
+      <div class="grid cols-2">
+        <a class="card panel" href="/sectors/fly-ash/"><Photo ratio="3 / 2" label="Photograph to come: dry fly ash" /><p class="status" style="margin-top:var(--sp-4)">Live</p><h3>Fly ash</h3><p>Lifting, loading, weighing and invoicing dry fly ash for brick, block and concrete makers.</p></a>
+        <a class="card panel soon" href="/sectors/stones-aggregate/"><Photo ratio="3 / 2" label="Photograph to come" /><p class="status" style="margin-top:var(--sp-4)">Coming soon</p><h3>Stones and aggregate</h3><p>This sector is being prepared. Tell us what you need.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">How a load moves</p>
+      <h2>Every load weighed twice, billed once.</h2>
+      <Steps />
+      <p style="margin-top:var(--sp-5)"><a href="/how-we-work/">Read the full process</a></p>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container grid cols-2">
+      <div><p class="eyebrow">Trust Centre</p><h2>Paperwork that survives an audit.</h2><p class="lead">Who we are, how we operate and what documents you receive with every load.</p><a class="btn secondary" href="/trust-centre/">Open the Trust Centre</a></div>
+      <div><CredentialRow label="CIN" /><CredentialRow label="GSTIN" /><CredentialRow label="Udyam" /></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid cols-2">
+      <div><p class="eyebrow">Why Atlantor</p><h2>The part that holds everything up.</h2>
+        <p>Atlas carried the sky. In old buildings, carved figures called Atlantes stand in for columns and carry the weight above. Good work often hides in the part that holds everything up. We took the name for that reason.</p>
+        <p><a href="/about/">About Atlantor</a></p></div>
+      <div class="card"><Photo ratio="4 / 5" label="Portrait to come" /><h3 style="margin-top:var(--sp-4)">Murugesan Ramasamy</h3><p>Official Partner. Biography to be added after approval.</p></div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <p class="eyebrow">Insights</p><h2>Know exactly what moves.</h2>
+      <p>Plain-English notes on fly ash, logistics, rules and markets are in preparation.</p>
+      <p><a href="/insights/">See what is planned</a></p>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container"><h2>Tell us what you lift each month.</h2><p class="lead">Send a short request and we will come back to you.</p><a class="btn primary" href="/contact/">Request a quote</a></div>
   </section>
 </Base>
