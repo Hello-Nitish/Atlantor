@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
 ---
 <Base title="Request a quote" description="Tell us what you lift each month and we will reply.">
-  <PageHero crumbs={[{label:'Contact'}]} eyebrow="Contact" title="Tell us what you lift each month." lead="Short form. We will come back to you." />
+  <PageHero photo="yard" crumbs={[{label:'Contact'}]} eyebrow="Contact" title="Tell us what you lift each month." lead="Short form. We will come back to you." />
   <section class="section"><div class="container">
     {!endpoint && <div class="notice"><p><b>Form not connected yet.</b> The submit button is disabled until the form service is set up (Phase 5).</p></div>}
     <form class="form" method="post" action={endpoint ?? '#'}>

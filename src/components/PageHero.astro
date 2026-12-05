@@ -1,7 +1,16 @@
 ---
-const { eyebrow, title, lead, crumbs = [] } = Astro.props;
+const { eyebrow, title, lead, crumbs = [], photo = null } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const dims = { plant: [1600, 584], yard: [1600, 875] };
 ---
-<section class="page-hero">
+<section class:list={['page-hero', { 'has-photo': photo }]}>
+  {photo && (
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-bg" data-parallax="0.06" src={`/img/page/${photo}-base.webp`} width={dims[photo][0]} height={dims[photo][1]} alt="" decoding="async" fetchpriority="high" />
+      <div class="hero-gl" data-hero-gl data-layers={JSON.stringify([`${base}img/page/${photo}-base.webp`, `${base}img/page/${photo}-mid.webp`, `${base}img/page/${photo}-fore.webp`])}></div>
+      <div class="hero-shade"></div>
+    </div>
+  )}
   <div class="container">
     {crumbs.length > 0 && (
       <nav class="crumbs" aria-label="Breadcrumb"><ol>

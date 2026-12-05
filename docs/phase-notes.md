@@ -42,3 +42,6 @@ Audit against the ten standards: strong ease-out token, hover motion gated to re
 
 ## 2.5D hero (Three.js, Designer threejs-parallax)
 Hero photo = three stacked planes (full picture + two feathered-alpha copies) moved by pointer and scroll at different rates. `src/scripts/hero3d.js`, lazy-loaded only on desktop pointer devices with WebGL and motion allowed (three.js ~ separate chunk, not in the main bundle); everything else shows the static image with a CSS drift. True cut-out layers (separate PNGs of the truck, trees, sky) would give stronger depth: ask the designer/photographer for them or mask with PhotoCraft. Sector card for fly ash uses the silo image (cropped above third-party signage).
+
+## Parallax photo heroes on inner pages
+`PageHero photo="plant|yard"` adds the same 3-layer Three.js hero (static image + CSS drift fallback). Used on About, How we work, Fly ash (plant) and Sectors, Who we serve, Contact (yard). Deliberately NOT used on Stones, Projects, Insights, Trust Centre or legal pages: no matching real imagery yet, and a fly-ash photo there would mislead. Crops avoid the third-party signage in the silo image.

@@ -100,9 +100,9 @@ function init() {
   if (hero && !coarse) addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; });
 
   /* 2.5D hero (Three.js, loaded lazily, desktop pointer devices only) */
-  const gl = $$('[data-hero-gl]')[0];
-  if (hero && gl && !coarse && innerWidth >= 900) {
-    const run = () => import('./hero3d.js').then((m) => m.mountHero3d(hero, gl, JSON.parse(gl.dataset.layers))).catch(() => {});
+  const gl = $$('[data-hero-gl]')[0]; const glHost = gl?.closest('section');
+  if (glHost && !coarse && innerWidth >= 900) {
+    const run = () => import('./hero3d.js').then((m) => m.mountHero3d(glHost, gl, JSON.parse(gl.dataset.layers))).catch(() => {});
     (window.requestIdleCallback ?? ((f) => setTimeout(f, 300)))(run);
   }
 

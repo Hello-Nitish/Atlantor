@@ -8,6 +8,6 @@ const groups = [
 ];
 ---
 <Base title="Who we serve" description="Brick and block makers, RMC plants, contractors and road projects.">
-  <PageHero crumbs={[{label:'Who we serve'}]} eyebrow="Who we serve" title="You bring the bulker. We handle the plant." />
+  <PageHero photo="yard" crumbs={[{label:'Who we serve'}]} eyebrow="Who we serve" title="You bring the bulker. We handle the plant." />
   <section class="section"><div class="container"><div class="grid cols-3">{groups.map(([t,n,d]) => <div class="panel stack"><h2 style="font-size:var(--fs-h3)">{t}</h2><p><b>Typical need:</b> {n}</p><p><b>Documents:</b> {d}</p></div>)}</div><p style="margin-top:var(--sp-6)"><a class="btn primary" href="/contact/">Request a quote</a></p></div></section>
 </Base>
